@@ -1,0 +1,99 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mat-card class="advisor-card">
+  <mat-card-header>
+    <mat-card-title>
+      Adding Advisor:
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card>
+    <app-title-component
+      [rating]=userRating
+      [mainTooltip]=getMainTooltip()
+      [title]=advisor.baseInfo.n
+      [iconData]=useIconData
+      [advisorName]=useAdvisorName
+      [widthCalc]= widthCalcValue
+      [extraIcon]=getExtraIcon()
+      [extraIconTooltip]=getExtraIconTooltip()
+      [extraIconStyle]=getExtraIconStyle()>
+    </app-title-component>
+  </mat-card>
+</mat-card>
+<mat-card class="advisor-card">
+  <mat-card-content align="start" class="si-scrolling-wrapper"><app-md-component [markdown]="advisor.baseInfo.a" [sidePanel]="sidePanel" /></mat-card-content>
+  <mat-card-actions>
+    @if (advisor.baseInfo.hp) {
+      <app-icon-link-component [link]="advisor.baseInfo.hp" [icon]="'home'" [toolTip]="'Advisor homepage'" [sidePanel]="sidePanel" />
+    }
+    <app-icon-link-component [link]="'https://docs.google.com/spreadsheets/d/' + advisor.baseInfo.id" [icon]="'explore'" [toolTip]="'Advisor spreadsheet'" [sidePanel]="sidePanel" />
+    @if (!isMine) {
+      <button mat-button (click)="setThisIsMine(true)" matTooltip="Set this advisor as yours. Won't have effect if you don't have edit access to the spreadsheet.">
+        <span matListItemMeta><mat-icon>person</mat-icon></span>
+      </button>
+    }
+    @if (isMine) {
+      <button mat-button (click)="setThisIsMine(false)" matTooltip="Set advisor as not yours.">
+        <span matListItemMeta><mat-icon>person_off</mat-icon></span>
+      </button>
+    }
+    @if (!isSyncEnabled) {
+      <button mat-button (click)="autoSyncAdvisor(true)" matTooltip="Turn on Advisor auto-sync">
+        <span matListItemMeta><mat-icon>sync</mat-icon></span>
+      </button>
+    }
+    @if (isSyncEnabled) {
+      <button mat-button (click)="autoSyncAdvisor(false)" matTooltip="Turn off Advisor auto-sync">
+        <span matListItemMeta><mat-icon>sync_disabled</mat-icon></span>
+      </button>
+    }
+  </mat-card-actions>
+  <section>
+    <p>Set Advisor Rating</p>
+    <mat-slider max="5" step="0.1" [displayWith]="formatRating" class="user-slider" discrete showTickMarks matTooltip="Sets weight for the ratings of this advisor for the overall personalized rating for you: 0 (untrusted) to 5 (trusted)">
+      <input aria-label="Advisor Rating" matSliderThumb [(value)]="userRating" (dragEnd)="onSliderChange($event)">
+    </mat-slider>
+  </section>
+  <mat-card-content align="bottom">
+    Auto-Sync: {{advisor.baseInfo.autoSync}}
+  </mat-card-content>
+  <mat-card-content align="bottom">
+    Last Source Update: {{lastSourceUpdate}}
+  </mat-card-content>
+  <mat-card-content align="bottom">
+    Number of Reviews: {{getNumberOfReviews()}}
+  </mat-card-content>
+  <mat-card-content align="bottom">
+    Did Consent: {{didConsent}}
+  </mat-card-content>
+  @if (didConsent) {
+    <mat-card-content align="bottom">
+      Consent Text: {{consentText}}
+    </mat-card-content>
+  }
+  <mat-card-content align="bottom" matTooltip="If true, advisor is ok with being reviewed by other users and being included in directories">
+    Directory Opt In: {{directoryOpt}}
+  </mat-card-content>
+</mat-card>
+
+<div class="form-group">
+  <mat-checkbox id="didVerify" name="didVerify" [(ngModel)]="model.didVerify" value="verified"></mat-checkbox>
+  <label for="didDVerify">I affirm I trust and verified the provider of this spreadsheet (Required)</label>
+</div>
+<button (click)="confirmLoad()" [disabled]="needVerify()" matTooltip="You must first verify you trust the provider of this spreadsheet">Load</button>
+<button (click)="cancelLoad()">Cancel</button>
+

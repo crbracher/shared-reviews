@@ -1,0 +1,31 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+@if (menuData.menuPairs.length > 0) {
+  <button mat-menu-item [matMenuTriggerFor]="menu">Type: {{menuData.name}}</button>
+
+  <mat-menu #menu="matMenu">
+    @for (pair of menuData.menuPairs; track pair) {
+      <button mat-menu-item (click)="picked(pair.label, pair.value)" class="advisor-force-wrap">
+        {{ pair.label }}
+      </button>
+    }
+  </mat-menu>
+} @else if (isNoneCase()) {
+  <button mat-menu-item (click)="picked(menuData.name, '')">{{menuData.name}}</button>
+} @else {
+  <button mat-menu-item disabled>Type: {{menuData.name}}</button>
+}

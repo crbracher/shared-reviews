@@ -1,0 +1,40 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<div class="button-cloud-src" style="width: {{width}}px; height: {{height}}px; position: relative;">
+  @for (button of buttons; track button; let i=$index) {
+    <!-- don't show the button if it was skipped (we couldn't find a place for it)-->
+    @if (!buttons[i].skipped) {
+      <button (click)="selectSrcTerm(i)" class="button-cloud-button" [style]="getButtonStyle(i)" matTooltip="Select {{button.term}}">{{button.bareTerm}}</button>
+    }
+  }
+</div>
+<mat-divider></mat-divider>
+<div class="button-cloud-dest" style="width: {{width}}px;">
+  <span class="non-button-text">Selected: @if (noneSelected()) {
+    <span>None</span>
+  }</span>
+  @for (button of buttons; track button; let i=$index) {
+    <!-- here we would show a skipped (but not hidden) button. Still selected even if there is no space for it -->
+    @if (!buttons[i].hidden) {
+      <button class="button-cloud-button" (click)="selectDestTerm(i)" [style]="getSelectedButtonStyle(i)" matTooltip="Selected {{button.term}}">{{button.bareTerm}}</button>
+    }
+  }
+</div>
+<div>
+  <button mat-raised-button (click)="cancelSelection()" matTooltip="Cancel the selection of terms">Cancel</button>
+  <button mat-raised-button (click)="submitSelected()" matTooltip="Apply the selected terms for the search">Apply</button>
+</div>

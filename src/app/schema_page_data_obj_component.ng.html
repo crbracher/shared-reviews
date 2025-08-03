@@ -1,0 +1,118 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-card>
+      <mat-card-content> Type: {{schemaInst.type}}
+      </mat-card-content>
+    </mat-card>
+  </mat-expansion-panel-header>
+  <ng-template matExpansionPanelContent>
+    <mat-card>
+      <mat-card-content align="start">See details for the schema.org specification for this type
+        <a href="https://schema.org/{{schemaInst.type}}" target="_blank" rel="{{getRelAttrs()}}">here</a>.
+        This tool only uses a subset of the fields in the schema.org specification, mostly those used
+        for indexing reviews. However, the schema transforma for this tool can include some
+        additional fields that are displayed here.
+      </mat-card-content>
+      <mat-card-actions>
+        @if (!showKeyDetails && hasKeyData()) {
+          <button mat-button (click)="setShowKeyDetails(true)" matTooltip="Show Matching Key">
+            <span matListItemMeta style="color: green"><mat-icon>key</mat-icon></span>
+          </button>
+        }
+        @if (showKeyDetails && hasKeyData()) {
+          <button mat-button (click)="setShowKeyDetails(false)" matTooltip="Hide Matching Key">
+            <span matListItemMeta style="color: red; underline: true"><mat-icon>key_off</mat-icon></span>
+          </button>
+        }
+        @if (!showMatchedSchema && hasMatchedData()) {
+          <button mat-button (click)="setShowMatchedSchema(true)" matTooltip="Show Matched Schema Fields">
+            <span matListItemMeta style="color: green"><mat-icon>info_outline</mat-icon></span>
+          </button>
+        }
+        @if (showMatchedSchema && hasMatchedData()) {
+          <button mat-button (click)="setShowMatchedSchema(false)" matTooltip="Hide Matched Schema Fields">
+            <span matListItemMeta style="color: red; underline: true"><mat-icon class="not-expanded">info_outline_off</mat-icon></span>
+          </button>
+        }
+        @if (!showFullSchema) {
+          <button mat-button (click)="setShowFullSchema(true)" matTooltip="Show Full Schema Object">
+            <span matListItemMeta style="color: green"><mat-icon>info</mat-icon></span>
+          </button>
+        }
+        @if (showFullSchema) {
+          <button mat-button (click)="setShowFullSchema(false)" matTooltip="Hide Full Schema Object">
+            <span matListItemMeta style="color: red; underline: true"><mat-icon class="not-expanded">info_off</mat-icon></span>
+          </button>
+        }
+        @if (!showTransform) {
+          <button mat-button (click)="setShowTransform(true)" matTooltip="Show Schema Transform in tool">
+            <span matListItemMeta style="color: green"><mat-icon>transform</mat-icon></span>
+          </button>
+        }
+        @if (showTransform) {
+          <button mat-button (click)="setShowTransform(false)" matTooltip="Hide Schema Transform in tool">
+            <span matListItemMeta style="color: red; underline: true"><mat-icon>transform_off</mat-icon></span>
+          </button>
+        }
+      </mat-card-actions>
+      @if (showKeyDetails) {
+        <mat-card-content align="bottom">
+          <div>If you are making a review for this page, you can use the following keys in various combinations to match your
+            review to the content on this page.
+          </div>
+          <pre class="si-scrolling-wrapper">{{getKeyDetailsDisplay()}}</pre>
+          @for (suggestedKey of suggestedKeys; track suggestedKey) {
+            <div>
+              <app-schema-page-data-key-component [suggestedKey]="suggestedKey"></app-schema-page-data-key-component>
+            </div>
+          }
+        </mat-card-content>
+      }
+      @if (showTransform) {
+        <mat-card-content align="bottom">
+          <div>This is the schema transform used by this tool. It uses (or can use) a subset of the full schema.org
+            specification for this type. The transform is used to convert the schema.org JSON-LD format
+            to the format used by this tool.
+          </div>
+          <pre class="si-scrolling-wrapper">{{getTransformDisplay()}}</pre>
+        </mat-card-content>
+      }
+      @if (showMatchedSchema) {
+        <mat-card-content align="bottom">
+          <div>This is the full data found on the page in the ld-json script object. If it is like most
+            pages, it will include a lot of data that is not used by this tool. However, you can see
+            the full data here and perhaps consider changing the transform you use to include more
+            fields.
+          </div>
+          <pre class="si-scrolling-wrapper">{{getMatchedSchemaDisplay()}}</pre>
+        </mat-card-content>
+      }
+      @if (showFullSchema) {
+        <mat-card-content align="bottom">
+          <div>This is the full data found on the page in the ld-json script object. If it is like most
+            pages, it will include a lot of data that is not used by this tool. However, you can see
+            the full data here and perhaps consider changing the transform you use to include more
+            fields.
+          </div>
+          <pre class="si-scrolling-wrapper">{{getFullSchemaDisplay()}}</pre>
+        </mat-card-content>
+      }
+    </mat-card>
+  </ng-template>
+</mat-expansion-panel>

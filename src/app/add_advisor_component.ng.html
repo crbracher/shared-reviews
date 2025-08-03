@@ -1,0 +1,52 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+@if (!haveAdvisor()) {
+  <div>
+    <div>
+      <form (ngSubmit)="onSubmit()" style="padding-top: 10px;">
+        <button type="submit" class="add-button" [disabled]="advisorId.invalid"
+          matTooltip="Add Advisor: can take the entire spreadsheet url or just the identifier"><b>+</b></button>
+          <mat-form-field class="advisor-input">
+            <mat-label>Advisor</mat-label>
+            <input matInput type="text" [formControl]="advisorId" required
+              (blur)="updateErrorMessage()">
+            <mat-hint> Sheets must be shared </mat-hint>
+            @if (advisorId.invalid) {
+              <mat-error>{{errorMessage()}}</mat-error>
+            }
+          </mat-form-field>
+        </form>
+      </div>
+      @if (reviewSummaries.length > 0) {
+        <div>
+          <p class="recommended-advisors-header">Recommended Advisors:<p>
+            <mat-accordion>
+              @for (reviewSummary of reviewSummaries; track reviewSummary) {
+                <div>
+                  <app-new-advisor-summary-component [reviewSummary] = reviewSummary (advisorIdEvent)="addAdvisor($event)"></app-new-advisor-summary-component>
+                </div>
+              }
+            </mat-accordion>
+          </div>
+        }
+      </div>
+    }
+    @if (haveAdvisor()) {
+      <div>
+        <app-advisor-form-component [advisor]="advisor" (doneEvent)="addAdvisorDone($event)" [sidePanel]="sidePanel"></app-advisor-form-component>
+      </div>
+    }

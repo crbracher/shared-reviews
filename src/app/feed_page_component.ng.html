@@ -1,0 +1,48 @@
+<!--
+ Copyright 2025 Google LLC
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<mat-tab-group style="width:500px" (selectedTabChange)="onTabChange($event)">
+  <mat-tab label="Feeds">
+    <app-feed-pane-component
+      [sidePanel]= true
+      [tabCounter] = tabCounter0>  <!-- must be 0th tab -->
+    </app-feed-pane-component>
+  </mat-tab>
+  <mat-tab label="Reviews">
+    <app-review-pane-component
+      [sidePanel]= true
+      [tabCounter] = tabCounter1>  <!-- must be first tab -->
+    </app-review-pane-component>
+  </mat-tab>
+  <mat-tab label="Advisors">
+    <app-adv-list-component
+      [sidePanel]= true
+      [tabCounter] = tabCounter2>  <!-- must be second tab -->
+    </app-adv-list-component>
+  </mat-tab>
+  <mat-tab label="Add Advisor">
+    <app-add-advisor-component
+      [sidePanel]= true
+      [tabCounter] = tabCounter3>  <!-- must be third tab -->
+    </app-add-advisor-component>
+  </mat-tab>
+  <mat-tab label="This Page">
+    <app-schema-page-component
+      [sidePanel]= true
+      [tabCounter] = tabCounter4>  <!-- must be fourth tab -->
+    </app-schema-page-component>
+  </mat-tab>
+</mat-tab-group>

@@ -1,0 +1,115 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-card>
+      <app-title-component
+        [rating]=userRating
+        [mainTooltip]=getMainTooltip()
+        [title]=advisor.n
+        [iconData]=useIconData
+        [advisorName]=useAdvisorName
+        [widthCalc]= widthCalcValue
+        [extraIcon]=getExtraIcon()
+        [extraIconTooltip]=getExtraIconTooltip()
+        [extraIconStyle]=getExtraIconStyle()>
+      </app-title-component>
+    </mat-card>
+  </mat-expansion-panel-header>
+  <ng-template matExpansionPanelContent>
+    <mat-card>
+      <mat-card-content align="start"><app-md-component [markdown]="advisor.a" [sidePanel]="sidePanel" /></mat-card-content>
+      <mat-card-actions style="flex-wrap: wrap;">
+        @if (advisor.hp) {
+          <app-icon-link-component [link]="advisor.hp" [icon]="'home'" [toolTip]="'Advisor homepage'" [sidePanel]="sidePanel" />
+        }
+        <app-icon-link-component [link]="'https://docs.google.com/spreadsheets/d/' + advisor.id" [icon]="'explore'" [toolTip]="'Advisor spreadsheet'" [sidePanel]="sidePanel" />
+        @if (!isMine && !wasDeleted) {
+          <button mat-button (click)="setThisIsMine(true)" matTooltip="Set this advisor as yours. Won't have effect if you don't have edit access to the spreadsheet.">
+            <span matListItemMeta><mat-icon>person</mat-icon></span>
+          </button>
+        }
+        @if (isMine && !wasDeleted) {
+          <button mat-button (click)="setThisIsMine(false)" matTooltip="Set advisor as not yours.">
+            <span matListItemMeta><mat-icon>person_off</mat-icon></span>
+          </button>
+        }
+        @if (!isSyncEnabled && !wasDeleted) {
+          <button mat-button (click)="autoSyncAdvisor(true)" matTooltip="Turn on Advisor auto-sync">
+            <span matListItemMeta><mat-icon>sync</mat-icon></span>
+          </button>
+        }
+        @if (isSyncEnabled && !wasDeleted) {
+          <button mat-button (click)="autoSyncAdvisor(false)" matTooltip="Turn off Advisor auto-sync">
+            <span matListItemMeta><mat-icon>sync_disabled</mat-icon></span>
+          </button>
+        }
+        @if (!wasDeleted) {
+          <button mat-button (click)="refreshAdvisor()" matTooltip="Single one-time Advisor refresh">
+            <span matListItemMeta><mat-icon>refresh</mat-icon></span>
+          </button>
+        }
+        @if (!showDetails && !wasDeleted) {
+          <button mat-button (click)="setShowDetails(true)" matTooltip="Show Details">
+            <span matListItemMeta><mat-icon>expand_more</mat-icon></span>
+          </button>
+        }
+        @if (showDetails && !wasDeleted) {
+          <button mat-button (click)="setShowDetails(false)" matTooltip="Hide Details">
+            <span matListItemMeta><mat-icon>expand_less</mat-icon></span>
+          </button>
+        }
+        @if (!wasDeleted) {
+          <button mat-button (click)="deleteAdvisor()" matTooltip="Delete Advisor">
+            <span matListItemMeta><mat-icon>delete</mat-icon></span>
+          </button>
+        }
+      </mat-card-actions>
+      @if (!wasDeleted) {
+        <section>
+          <p>Set Advisor Rating</p>
+          <mat-slider max="5" step="0.1" [displayWith]="formatRating" class="user-slider" discrete showTickMarks matTooltip="Sets weight for the ratings of this advisor for the overall personalized rating for you: 0 (untrusted) to 5 (trusted)">
+            <input aria-label="Advisor Rating" matSliderThumb [(value)]="userRating" (dragEnd)="onSliderChange($event)">
+          </mat-slider>
+        </section>
+      }
+      @if (showDetails && !wasDeleted) {
+        <div>
+          @if (showDetails) {
+            <mat-card-content align="bottom">
+              <mat-list role="list">
+                <mat-list-item role="listitem"> Auto-Sync: {{advisor.autoSync}} </mat-list-item>
+                <mat-list-item role="listitem"> Last Source Update: {{lastSourceUpdate}} </mat-list-item>
+                <mat-list-item role="listitem"> Last Update: {{lastUpdate}} </mat-list-item>
+                <mat-list-item role="listitem"> Last Check: {{lastCheck}} </mat-list-item>
+                @if (lastError != '') {
+                  <mat-list-item role="listitem"> Last Error: {{lastError}} </mat-list-item>
+                }
+                <mat-list-item role="listitem"> Number of Reviews: {{getNumberOfReviews()}} </mat-list-item>
+                <mat-list-item role="listitem"> Did Consent: {{didConsent}} </mat-list-item>
+                @if (didConsent) {
+                  <mat-list-item role="listitem" matTooltip="{{consentText}}"> Consent Text: {{consentText}} </mat-list-item>
+                }
+                <mat-list-item role="listitem" matTooltip="If true, advisor is ok with being reviewed by other users and being included in directories"> Directory Opt In: {{directoryOpt}} </mat-list-item>
+              </mat-list>
+            </mat-card-content>
+          }
+        </div>
+      }
+    </mat-card>
+  </ng-template>
+</mat-expansion-panel>

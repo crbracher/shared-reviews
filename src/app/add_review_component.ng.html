@@ -1,0 +1,130 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+
+
+<div>
+  <form (ngSubmit)="onSubmit()" [formGroup]="reviewForm">
+    <span class="advisor-button-container">
+      <button type="button" mat-raised-button [matMenuTriggerFor]="userMenu"
+        matTooltip="{{selectedUserTooltip()}}" matTooltipClass="advisor-force-wrap">
+        @if (selectedUser() === "") {
+          <mat-icon>question_mark</mat-icon>
+        } @else {
+          <mat-icon>check</mat-icon>
+        }
+        User*
+      </button>
+      <mat-menu #userMenu="matMenu">
+        @for (user of ownedAdvisors; track user) {
+          <button mat-menu-item (click)="selectUser(user.id, user.n)" class="advisor-force-wrap">
+            {{user.n}}
+          </button>
+        }
+      </mat-menu>
+
+      <button type="button" mat-raised-button [matMenuTriggerFor]="urlMenu"
+        matTooltip="{{selectedUrlTooltip()}}" matTooltipClass="advisor-force-wrap">
+        @if (selectedUrl() === "") {
+          <mat-icon>question_mark</mat-icon>
+        } @else {
+          <mat-icon>check</mat-icon>
+        }
+        Url
+      </button>
+      <mat-menu #urlMenu="matMenu">
+        @for (url of urlOptions; track url) {
+          <button mat-menu-item (click)="selectUrl(url)" class="advisor-force-wrap">
+            {{url}}
+          </button>
+        }
+      </mat-menu>
+
+      @if (hasTypes()) {
+        <button type="button" mat-raised-button [matMenuTriggerFor]="typeMenu"
+          matTooltip="{{selectedTypeTooltip()}}" matTooltipClass="advisor-force-wrap">
+          Type
+          @if (selectedType() === "") {
+            <mat-icon>question_mark</mat-icon>
+          } @else {
+            <mat-icon>check</mat-icon>
+          }
+        </button>
+        <mat-menu #typeMenu="matMenu">
+          @for (typeInfo of typeInfos; track typeInfo) {
+            <app-add-review-menu-component [menuData]="typeInfo" (pickedPair)="selectTypeAndKeys($event)">
+            </app-add-review-menu-component>
+          }
+        </mat-menu>
+
+        @if (selectedUrl() !== "") {
+          @if (selectedType() !== "") {
+            <mat-checkbox [checked]="typesOnSite()" (change)="setTypesOnSite($event)"
+              matTooltip="Will limit {{selectedType()}} match to only apply on {{selectedUrl()}} and sub-directories and sub-domains.">
+              limit type match to url
+            </mat-checkbox>
+          }
+        }
+      }
+      @if (selectedUser() === "") {
+        <mat-error>Please select a User</mat-error>
+      } @else if (selectedType() === "" && selectedUrl() === "") {
+        @if (hasTypes()) {
+          <mat-error>Please select a URL or a Type</mat-error>
+        } @else {
+          <mat-error>Please select a URL</mat-error>
+        }
+      }
+
+    </span>
+    <div class="advisor-max-input advisor-label">
+      Rating:
+      <span class="rating-text" style="background-color: rgb({{getRatingRGB()}}); margin-right: 10px;"
+      matTooltip="Your Rating">{{getRatingStr()}}</span>
+      <mat-slider max="5" step="0.1" [displayWith]="myFormatRating" class="user-slider" discrete showTickMarks>
+        <input aria-label="Review Rating" matSliderThumb [(value)]="rating" (dragEnd)="onSliderChange($event)">
+      </mat-slider>
+    </div>
+    <mat-form-field class="advisor-max-input">
+      <mat-label>Title</mat-label>
+      <input matInput class="advisor-input" type="text" formControlName="title" name="title"
+        (blur)="checkTitleErrors()">
+      @if (titleInvalid()) {
+        <mat-error>{{titleErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field class="advisor-max-input">
+      <mat-label>Content</mat-label>
+      <textarea matInput class="advisor-input" type="text" formControlName="content" name="content"
+      (blur)="checkContentErrors()"></textarea>
+      @if (contentInvalid()) {
+        <mat-error>{{contentErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field class="advisor-max-input">
+      <mat-label>Keywords</mat-label>
+      <input matInput class="advisor-input" type="text" formControlName="keyword" name="keywords"
+        (blur)="checkKeywordsErrors()">
+      @if (keywordsInvalid()) {
+        <mat-error>{{keywordsErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+    <div class="advisor-button-container">
+      <button mat-raised-button type="submit" [disabled]="reviewForm.invalid || missingRequiredFields()" matTooltip="{{submitMessage()}}">Submit</button>
+      <button mat-raised-button (click)="cancelReview()">Cancel</button>
+    </div>
+  </form>
+</div>

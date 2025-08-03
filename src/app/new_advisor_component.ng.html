@@ -1,0 +1,49 @@
+<!--
+ Copyright 2025 Google LLC
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+      <mat-card>
+        <app-title-component
+          [rating]=getReviewRating()
+          [title]=review.review.title
+          [iconData]=getIconData()
+          [advisorName]=getAdvisorName()
+          [widthCalc]= widthCalcValue>
+        </app-title-component>
+      </mat-card>
+  </mat-expansion-panel-header>
+  <ng-template matExpansionPanelContent>
+    <mat-card>
+      <mat-card-content align="start">{{review.review.content}}</mat-card-content>
+      <mat-card-content align="start">By Advisor: {{review.baseInfo.n}}
+        <span class="rating-text" style="background-color: rgb({{getAdvisorRatingRGB()}})" 
+            matTooltip="Rating you set for advisor {{review.baseInfo.n}}">{{getAdvisorRatingStr()}} </span></mat-card-content>
+      <mat-card-actions>
+        <a href="{{review.baseInfo.hp}}" matTooltip="Advisor homepage" target="_blank" rel="noopener noreferrer">
+          <button mat-button>
+            <span matListItemMeta><mat-icon>home</mat-icon></span>
+          </button>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/{{review.baseInfo.id}}" matTooltip="Advisor spreadsheet" target="_blank" rel="noopener noreferrer">
+          <button mat-button>
+            <span matListItemMeta><mat-icon>explore</mat-icon></span>
+          </button>
+        </a>
+      </mat-card-actions>
+    </mat-card>
+  </ng-template>
+</mat-expansion-panel>

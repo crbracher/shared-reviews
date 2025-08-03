@@ -1,0 +1,74 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-card>
+      <app-title-component
+        [rating]=getReviewRating()
+        [title]=review.review.title
+        [iconData]=getIconData()
+        [advisorName]=getAdvisorName()
+        [widthCalc]= widthCalcValue>
+      </app-title-component>
+    </mat-card>
+  </mat-expansion-panel-header>
+  <ng-template matExpansionPanelContent>
+    <mat-card>
+      <mat-card-content align="start" class="si-scrolling-wrapper"><app-md-component [markdown]="getContent()" [sidePanel]="sidePanel" /></mat-card-content>
+      <mat-card-content align="bottom">
+        @if (hasType()) {
+          <span>Type: {{getType()}} &nbsp;</span>
+        }
+        @if (hasSites()) {
+          <span>
+            <app-icon-link-component [link]=getSingleSite()
+              icon="link"
+              [toolTip]=getSingleSite()
+              [sidePanel]=sidePanel >
+            </app-icon-link-component>
+            &nbsp;
+          </span>
+        }
+        @if (hasMultipleSites()) {
+          <span matTooltip="{{getSites()}}"><button mat-button>Sites</button> &nbsp;</span>
+        }
+        @if (hasKeys()) {
+          <span matTooltip="{{getKeys()}}"><button mat-button>Keys</button> &nbsp;</span>
+        }
+        @if (hasKeywords()) {
+          <span matTooltip="{{getKeywords()}}"><button mat-button>Keywords</button> &nbsp;</span>
+        }
+        @if (hasLocation()) {
+          <span matTooltip="{{getLocations()}}"><button mat-button>Location</button> &nbsp;</span>
+        }
+        @if (hasReviewDate()) {
+          <div matTooltip="date reviewed">Date: {{getReviewDate()}} &nbsp;</div>
+        }
+      </mat-card-content>
+      <app-snippet-component [snippet]=getSnippet()>
+      </app-snippet-component>
+      <mat-card-content align="bottom">Advisor: {{review.baseInfo.n}} <span class="rating-text" style="background-color: rgb({{getAdvisorRatingRGB()}})">{{getAdvisorRatingStr()}} </span></mat-card-content>
+      <!-- if not side panel, then open links in new tab. Otherwise, open in same tab. -->
+      <mat-card-actions>
+        @if (review.baseInfo.hp) {
+          <app-icon-link-component [link]="review.baseInfo.hp" [icon]="'home'" [toolTip]="'Advisor homepage'" [sidePanel]="sidePanel" />
+        }
+        <app-icon-link-component [link]="'https://docs.google.com/spreadsheets/d/' + review.baseInfo.id" [icon]="'explore'" [toolTip]="'Advisor spreadsheet'" [sidePanel]="sidePanel" />
+      </mat-card-actions>
+    </mat-card>
+  </ng-template>
+</mat-expansion-panel>

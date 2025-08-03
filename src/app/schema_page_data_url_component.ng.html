@@ -1,0 +1,40 @@
+<!--
+Copyright 2025 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-card>
+      <mat-card-content> Url: {{url.slice(0, MAX_URL_LENGTH)}} @if (url.length > MAX_URL_LENGTH) {
+        <span>...</span>
+      }
+    </mat-card-content>
+  </mat-card>
+</mat-expansion-panel-header>
+<ng-template matExpansionPanelContent>
+  <mat-card>
+    <mat-card-content align="start">Any of the urls below will match this page. If you are looking to use one to
+      match this page, you should use the most general one that applies. You never want to use
+      two matching urls for the same page in a single review. Just use the more general url where
+      the review still applies.<br/>
+      Note that you can have multiple site reviews show up for the same
+      page. For example, you could have a review for <b>google.com</b> and one for <b>cloud.google.com</b>
+      and both would show up for a page on <b>cloud.google.com</b>. One would be a general review for
+      google.com and the other would be a more specific review for cloud.google.com.
+      <pre class="si-scrolling-wrapper">{{getMatchingUrls()}}</pre>
+    </mat-card-content>
+  </mat-card>
+</ng-template>
+</mat-expansion-panel>
