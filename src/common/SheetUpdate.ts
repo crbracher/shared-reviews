@@ -161,9 +161,12 @@ export async function sendReview(
   const jsonObject = buildReviewJSON(sheetId, review);
   try {
     const response = await api(url, jsonObject);
+    /* could cause issues if the local state is different than what everyone
+      else is seeing
     if (response.addedRow) {
       // write this to the advisor data
     }
+    */
     return response;
   } catch (e: unknown) {
     if (e instanceof Error) {

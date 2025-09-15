@@ -62,3 +62,14 @@ export const REQUEST_CHECK_URL =
  */
 export const WEB_APP_URL =
   'https://script.google.com/a/macros/google.com/s/AKfycbzZhoFSvAIr_RHKeisstR1REOlkA-FqnBeZttG02Bg/dev';
+
+/** url for WEB_APP script which refreshes the output fields for the given sheet.
+ * Doesn't require any args. Fully updates the sheet wiping out any incremental data.
+ * Updates to latest state of reviews and profile, removing any deleted reviews from
+ * output.
+ * TODO- this web app only works inside google. Switch to public one before
+ *   true open source release:
+ * 'https://script.google.com/macros/s/AKfycbyC0xbeIZhGwLXc6fAGlJiiXuk8ftjGAzqVPoy0M6U/dev';
+ */
+export const WEB_APP_REFRESH_URL =
+  'https://script.google.com/a/macros/google.com/s/AKfycbyZ-YDD2Zsdi6qj7XhYmQ3iVVMai7ZSygk8_8Y4yvE/dev';

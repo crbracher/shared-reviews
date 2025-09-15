@@ -36,6 +36,7 @@ import {ReviewSummaryImp} from './ReviewSummaryImp';
 import {HierarchyMaps, buildMaps} from './SchemaHierarchy';
 import {SchemaTransformInt, cloneTransform} from './SchemaTransformInt';
 import {getDefaultTransforms} from './SchemaTransformIntDefaults';
+import {refreshSheet} from '../common/SheetRefresh';
 import {System} from './System';
 
 /**
@@ -474,23 +475,38 @@ export class AdvisorMgr {
   // returns true if successful
   async refreshAdvisor(advisorId: string): Promise<boolean | FetchError> {
     if (this.advisors.has(advisorId)) {
-      if (this.advisors.has(advisorId)) {
-        const timeoutInMin = 2;
-        const response = await httpFetchAdvisors(
-          [advisorId],
-          this,
-          timeoutInMin,
-        );
-        if (response === false) {
-          // refresh not needed or failed, check for errors
-          const advisor = this.advisors.get(advisorId) as AdvisorData;
-          if (advisor.getBaseInfo().lastError !== undefined) {
-            return advisor.getBaseInfo().lastError as FetchError;
+      // check to see if we should directly refresh the sheet
+      {
+        const advisor = this.advisors.get(advisorId) as AdvisorData;
+        if (advisor && advisor.getBaseInfo().me === true) {
+          const response = await refreshSheet(advisorId);
+          if (response.completed) {
+            // TODO get returned JSON time to check against what we refresh to
+          } else if (response.noPermission) {
+            // TODO check other problematic conditions
+            return {
+                    code: 403,
+                    message: "No permission on sheet",
+                    status: "No access to sheet",
+                   };
           }
-          return false;
         }
-        return true;
       }
+      const timeoutInMin = 2;
+      const response = await httpFetchAdvisors(
+        [advisorId],
+        this,
+        timeoutInMin,
+      );
+      if (response === false) {
+        // refresh not needed or failed, check for errors
+        const advisor = this.advisors.get(advisorId) as AdvisorData;
+        if (advisor.getBaseInfo().lastError !== undefined) {
+          return advisor.getBaseInfo().lastError as FetchError;
+        }
+        return false;
+      }
+      return true;
     }
     return false;
   }
