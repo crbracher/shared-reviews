@@ -28,7 +28,7 @@ import {BaseInfo} from './BaseInfo';
 import {DebugLevel, LOCAL, SYNCED, getTimestamp, log} from './Common';
 import {FeedQuery} from './FeedQuery';
 import {FetchError} from './FetchError';
-import {httpFetchAdvisors} from './HttpFetcher';
+import {httpFetchAdvisors, requestCheck} from './HttpFetcher';
 import {PullInfo} from './PullInfo';
 import {ReviewExtImp} from './ReviewExtImp';
 import {ReviewSummary} from './ReviewSummary';
@@ -482,6 +482,9 @@ export class AdvisorMgr {
           const response = await refreshSheet(advisorId);
           if (response.completed) {
             // TODO get returned JSON time to check against what we refresh to
+            // make sure we have the latest version locally and that our latest changes
+            // are visible to others via requestCheck
+            await requestCheck(advisorId);
           } else if (response.noPermission) {
             // TODO check other problematic conditions
             return {

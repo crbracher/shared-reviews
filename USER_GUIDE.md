@@ -66,7 +66,7 @@ You see the review for the advisor along with a number of icons, including:
 * the compass icon - this is a link to the Advisor's Google sheet where you are pulling all their data from. Visit this link to see what else they reviewed.
 * a person icon - use this to toggle whether you have edit access to this sheet per your Google login.  Will revist this when making your personal advisor.
 * the sync icon - you can turn on/off automatic syncing of a feed. Likely want this on.
-* single sync icon - use this to get a single sync.
+* single sync/refresh icon - use this to get a single sync. Note that if you mark the Advisor/sheet as belonging to you (the person icon mentioned just above), the refresh will not only bring the latest local copy to your browser, it will rebuild all the output in the sheet. This allows you to make your edits of your reviews (including deleting reviews) and your profile directly in the sheet with the updated contents getting reflected in the I_Output tab.
 * another details toggle - gives details on this advisor, including their last updates and your last checks.
 
 Additionally there is the Advisor Rating bar if you want to increase or decrease your confidence/rating of the advisor. Note that higher rated advisors will have their rating weighted more highly when calculating an aggregate rating.
@@ -112,7 +112,7 @@ To open the side panel, click the blue plus button at the top of the popup.
 
 The side panel opens in the Feed tab. The other options are all there, but the Feed tab is only
 present in the side panel. Note that the side panel is sticky to the browser tab you are on. It will
-not go with your from tab to tab. That is because clicks on item in the feed change the tab rather
+not go with you from tab to tab. That is because clicks on item in the feed change the tab rather
 than opening the content in another tab as happens in the popup view.
 
 <img src="screenshots/side_panel.png" alt="Side Panel Image" width="400" align="middle">
@@ -224,9 +224,27 @@ access to the sheet for this to work. This can also be a bit slow.
 After writing the review, the extension will look to reload the incremental sheet update, but note that this may be mistimed and miss your update. If concerned, check the sheet. Being present there is
 the source of truth.
 
-You can also add/edit your reviews directly into the Google sheet manually. This is generally pretty easy to figure out, but of course you might corrupt the review and have to enter it again through the
-extension. With the current set up, you will have to add anther review through the extension before
-your changes are picked up by your followers.
+## Removing Your Content
+
+While later versions of the extension will likely allow you to delete reviews or remove consent directly 
+in the extension interface, the current early version enables these features by having you directly edit
+your profile and your reviews (in this case deleting them, but you can change ratings and other properties
+as well) and then update the output data shared in the I_Output tab. You do this by first making your
+changes in the sheet and then hitting the single sync/refresh button for the advisor as described
+above in the Modifying Advisors section.
+
+Note that sheets store each version of its state, so if your edits break something unexpectedly, you
+can just [restore](https://support.google.com/docs/answer/190843) an earlier version of the sheet and hit refresh again.
+
+If you remove consent, all data except for the id of the google sheet will be removed from other users
+who are following you once their local data updates, which should happen every 5-10 minutes. If you restore
+consent, they will once again pull your data.
+
+If you remove/change reviews, users who are following you will see the latest state once their
+local data updates. They will have no record of the previous state.
+
+If you see differences between your sheet and the data in the extension, don't forget to
+refresh the sheet.
 
 ## Remaining Issues
 

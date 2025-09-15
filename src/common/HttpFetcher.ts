@@ -336,7 +336,8 @@ declare interface RequestCheckResponse {
 }
 
 /** request check for needed updates (happen on next call to getNeededUpdates).
- * Note that this is not a blocking call. Don't wait for the result.
+ * Note that some use cases won't wait for this call (it would slow adding
+ * reviews quite a bit). But when the user refreshes their sheet, we will block.
  */
 export async function requestCheck(idIn: string): Promise<void> {
   let success = false;
