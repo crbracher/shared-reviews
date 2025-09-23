@@ -58,10 +58,9 @@ export const REQUEST_CHECK_URL =
  * See SheetUpdate.ts for details on the expected format of the data.
  * TODO- this web app only works inside google. Switch to public one before
  *   true open source release:
- *   https://script.google.com/macros/s/AKfycbyEp5Lbp5hej1TU6ZcKV7FjO1677_2_w0J4uXpTGY_EPnNYnwNflmqnswRCRweXrbi_/exec
  */
 export const WEB_APP_URL =
-  'https://script.google.com/a/macros/google.com/s/AKfycbzZhoFSvAIr_RHKeisstR1REOlkA-FqnBeZttG02Bg/dev';
+   'https://script.google.com/a/macros/google.com/s/AKfycbwvhWwLKJAwygu_MiI76GBmVZXJR70rBMvmtImwvTZrFqmmj8LD0LnYss7sozcSjpBJ/exec';
 
 /** url for WEB_APP script which refreshes the output fields for the given sheet.
  * Doesn't require any args. Fully updates the sheet wiping out any incremental data.
@@ -69,7 +68,6 @@ export const WEB_APP_URL =
  * output.
  * TODO- this web app only works inside google. Switch to public one before
  *   true open source release:
- * 'https://script.google.com/macros/s/AKfycbyC0xbeIZhGwLXc6fAGlJiiXuk8ftjGAzqVPoy0M6U/dev';
  */
 export const WEB_APP_REFRESH_URL =
-  'https://script.google.com/a/macros/google.com/s/AKfycbyZ-YDD2Zsdi6qj7XhYmQ3iVVMai7ZSygk8_8Y4yvE/dev';
+   'https://script.google.com/a/macros/google.com/s/AKfycbz3H1Rbe1bGpxhHYSPAgNXqVDAKRAZ4bqlC5QTyZyPguDBqUVmwejQf1ERwc1iwXznh/exec';

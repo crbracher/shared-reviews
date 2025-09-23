@@ -69,7 +69,7 @@ async function api(url: string, id: string): Promise<AppRefreshResponse> {
   return fetch(url, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'text/plain;charset=utf-8',
     },
     body: JSON.stringify(data),
   }).then(async (response) => {
