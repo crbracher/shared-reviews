@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Shared Reviews",
   "description": "Share reviews with trusted friends and family. Follow reviews of organizations and influencers that you trust.",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "permissions": [
     "activeTab",
     "tabs",
@@ -37,5 +37,5 @@
     "32": "/images/icon_32.png",
     "48": "/images/icon_48.png",
     "128": "/images/icon_128.png"
-  }
+  }, "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1TYvg5N4xaBVY5SJ/ysGd6LLmQWhxu8OemUajks1nlj9i9hl+vpXYcx7nrDpexUDSaH9MILE4TOp00hPSowZWiibrpA24rUUrLQ5Dops6P8R6HpC4hOL84EeJ7ILRpBobGywJNRXmVK8+7t020XD+L6k4F6XPFvrw8fLKlt+ud+GZHieHB9KAxunR99blF9YhRqw5IV0jh9fwB562woGVp7tbLL1+DA+EHsrMJIw0OFsrx6OZ+1WrAC/mBmCshFxlyRMZIKNbYsIJhkLkjZ6/RGkKL7KsICC6zuc2NnQHxHylAwl4k/NYHU9jURTvgSg42sRr3zUZT74xa1usHZPXwIDAQAB"
 }

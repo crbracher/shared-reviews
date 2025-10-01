@@ -56,18 +56,14 @@ export const REQUEST_CHECK_URL =
 
 /** url for WEB_APP script which inserts a review into the sheet.
  * See SheetUpdate.ts for details on the expected format of the data.
- * TODO- this web app only works inside google. Switch to public one before
- *   true open source release:
  */
 export const WEB_APP_URL =
-   'https://script.google.com/a/macros/google.com/s/AKfycbwvhWwLKJAwygu_MiI76GBmVZXJR70rBMvmtImwvTZrFqmmj8LD0LnYss7sozcSjpBJ/exec';
+   'https://script.google.com/macros/s/AKfycbyW8ZAxZsoCe2baSHegKEPqZOE1F2JuZOnbUogk2IjB7_bloSXzsOZTw75BvrvUu9qW/exec';
 
 /** url for WEB_APP script which refreshes the output fields for the given sheet.
  * Doesn't require any args. Fully updates the sheet wiping out any incremental data.
  * Updates to latest state of reviews and profile, removing any deleted reviews from
  * output.
- * TODO- this web app only works inside google. Switch to public one before
- *   true open source release:
  */
 export const WEB_APP_REFRESH_URL =
-   'https://script.google.com/a/macros/google.com/s/AKfycbz3H1Rbe1bGpxhHYSPAgNXqVDAKRAZ4bqlC5QTyZyPguDBqUVmwejQf1ERwc1iwXznh/exec';
+   'https://script.google.com/macros/s/AKfycbxPlfKi3gJYGGbtexCFH1G8ZeSeGKb0Foho5nEmlgkQx_erYWQg2_wn_T3tD_C3s_kR/exec';
