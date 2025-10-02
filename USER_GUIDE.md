@@ -242,9 +242,15 @@ above in the Modifying Advisors section.
 Note that sheets store each version of its state, so if your edits break something unexpectedly, you
 can just [restore](https://support.google.com/docs/answer/190843) an earlier version of the sheet and hit refresh again.
 
-If you remove consent, all data except for the id of the google sheet will be removed from other users
+If you remove consent and refresh, all data except for the id of the google sheet will be removed from other users
 who are following you once their local data updates, which should happen every 5-10 minutes. If you restore
 consent, they will once again pull your data.
+
+If you remove consent and don't refresh, or if you delete the sheet, or change permissions so the sheet is no longer
+public, then within 2 days the system will pick this up. They will see consent withdrawn and their local caches
+will be reduced to just the id and the name. All other content will be wiped. If you restore the sheet (pull it
+out of trash or make it public), they will see that within minutes if you refresh. Otherwise, their data will be
+restored within 2 days.
 
 If you remove/change reviews, users who are following you will see the latest state once their
 local data updates. They will have no record of the previous state.
@@ -254,6 +260,12 @@ refresh the sheet.
 
 ## Remaining Issues
 
+* Should have option to give type Advisor to sheets. Reviewed advisors should be option to select for advisors in the add addvisor tab.
+* Calls to the WebApps used to spawn a popup from Google Scripts to approve the WebApps. Seems to no longer be working that way. Need to add check in refresh/add review calls for this case and prompt the user to approve the web apps before continuing. Also good to combine the webapps into a single webapp to reduce this work on the part of the user.
+* Currently we just capture page info when we go to a new page. If we lack it for the current tab, we should query for it again.
+* The extension background keep alive work around is not always working. Need to check into what is causing it to drop.
+* need spinners on long refresh and add review calls
+* errors in refresh and add review calls need to be surfaced better.
 * Feeds in the sidebar view could be made nicer
 * The UX in general needs improvement.
 * Advisor pull for adding advisor pulls the base version. The incremental version if present may have changes that aren't getting reflected.
