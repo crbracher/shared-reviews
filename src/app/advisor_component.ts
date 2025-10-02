@@ -27,8 +27,10 @@ import type {BaseInfo, IconData} from '../common/BaseInfo';
 import {BaseInfoImp} from '../common/BaseInfoImp';
 import {DebugLevel, formatRating, log} from '../common/Common';
 import {FetchError, isFetchError} from '../common/FetchError';
+import {requestCheck} from '../common/HttpFetcher';
 import {Request} from '../common/Request';
 import {Response} from '../common/Response';
+import {refreshSheet} from '../common/SheetRefresh';
 import {showSnackbar} from './utilities';
 import { TitleComponent } from './title_component';
 import { MdComponent } from './md_component';
@@ -282,6 +284,28 @@ export class AdvisorComponent implements OnInit {
 
   async refreshAdvisor() {
     log('Refreshing advisor:' + this.advisor.id, DebugLevel.DETAIL);
+    try {
+      // have to call webapp here. If called on the backend, the permissions for the refresh call won't pop up
+      if (this.isMine) {
+        const response = await refreshSheet(this.advisor.id);
+        if (response.completed) {
+          // TODO get returned JSON time to check against what we refresh to
+          // make sure we have the latest version locally and that our latest changes
+          // are visible to others via requestCheck
+          await requestCheck(this.advisor.id);
+        } else if (response.noPermission) {
+          // TODO check other problematic conditions
+          showSnackbar(this.snackBar, `No Permissions on this sheet`);
+        }
+      }
+    } catch (e: unknown) {
+      log(
+        `error refreshing advisor: id: ${this.advisor.id} ${JSON.stringify(e)}`,
+        DebugLevel.DETAIL,
+      );
+      showSnackbar(this.snackBar, `Unknown error calling refreshing advisor`);
+    }
+
     try {
       const raw = await chrome.runtime.sendMessage(
         new Request('REFRESH_ADVISOR', {}, this.advisor.id).serialize(),
