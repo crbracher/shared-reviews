@@ -19,7 +19,10 @@
  * application. You will need to add these links to get a working extension.
  * Note that you should secure the permissions to use the services you are
  * referencing.
- * YOU HAVE TO UPDATE THESE LINKS TO POINT TO YOUR OWN SERVICES
+ * As long as you are using the package as an unpacked chrome extension, these
+ * links will work. However, if you load your own chrome extension to the web store
+ * these links will not work for your extension which will have a different identity
+ * and not match the expected identity from the OAuth credentials.
  */
 
 /**

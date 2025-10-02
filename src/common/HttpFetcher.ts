@@ -22,7 +22,7 @@ import {AdvisorDataInt} from './AdvisorDataInt';
 import {AdvisorMgr} from './AdvisorMgr';
 import {BaseInfo} from './BaseInfo';
 import {BaseInfoImp} from './BaseInfoImp';
-import {DebugLevel, log} from './Common';
+import {DebugLevel, emptyAdvisorDataInt, log} from './Common';
 import {FetchError, isFetchError} from './FetchError';
 import {
   GET_ADVISOR_URL,
@@ -39,6 +39,7 @@ export declare interface NeededUpdate {
   incr_ts?: number;
   err?: string;
   code?: number;
+  remove_consent?: boolean;
 }
 
 declare interface CheckDataResponse {
@@ -136,8 +137,13 @@ export async function getNeededUpdates(
   // return the list of advisors that need an update.
   const useTsArray: NeededUpdate[] = [];
   for (const baseInfo of baseInfos) {
+    const useId = baseInfo.id ?? "";
+    if (useId === "") {
+      // remove any blank ids. No value to processing these
+      continue;
+    }
     useTsArray.push({
-      id: baseInfo.id,
+      id: useId,
       ts: baseInfo.ts,
       incr_ts: baseInfo.incrTs ?? 0,
     });
@@ -170,6 +176,17 @@ export async function getNeededUpdates(
       DebugLevel.DETAIL,
     );
     for (const resultItem of result.tsArr) {
+      // check to see if the sheet is showing as unreachable. In that case, mark it as lacking
+      // consent and clear out its contents
+      const hadError = resultItem.err && resultItem.err !== "";
+      if (hadError && resultItem.ts === -1 && resultItem.incr_ts === -1) {
+        // user may have deleted sheet or removed access
+        resultItem.remove_consent = true;
+      } else {
+        // no signal here to remove consent. If user did that via the sheet contents,
+        // that will still be executed
+        resultItem.remove_consent = false;
+      }
       retVal.push(resultItem);
     }
     log(
@@ -217,7 +234,36 @@ export async function httpFetchAdvisors(
     log(`neededUpdates: ${JSON.stringify(neededUpdates)}`, DebugLevel.DETAIL);
 
     for (const neededUpdate of neededUpdates) {
-      if (neededUpdate.err !== undefined) {
+      if (neededUpdate.remove_consent === true) {
+        // indications that we should drop the content due to lack of consent
+        const emptyAdvisor = emptyAdvisorDataInt();
+        emptyAdvisor.baseInfo.id = neededUpdate.id ?? "";
+        emptyAdvisor.baseInfo.consent = false;
+        const curBaseInfo = advisorMgr.getBaseInfo(neededUpdate.id ?? '');
+        if (curBaseInfo !== null) {
+          let useName = curBaseInfo.n ?? "UNKNOWN";
+          const wipedToken = " - [WIPED]";
+          if (!useName.includes(wipedToken)) {
+            useName += wipedToken;
+          }
+          emptyAdvisor.baseInfo.n = useName;
+        }
+        const DO_MATCH_SETTINGS = true;
+        const success = await advisorMgr.upsertAdvisor(
+          emptyAdvisor,
+          DO_MATCH_SETTINGS,
+        );
+        if (success) {
+          updateCount++;
+        } else {
+          log(
+            `http fetch for clear of consent for advisor ${emptyAdvisor.baseInfo.id} failed to update`,
+            DebugLevel.ERROR,
+          );
+        }
+        // TODO replace continue with better flow control
+        continue;
+      } else if (neededUpdate.err !== undefined) {
         log(
           `http fetch for advisor ${neededUpdate.id} error: ${neededUpdate.err}`,
           DebugLevel.ERROR,
@@ -229,6 +275,7 @@ export async function httpFetchAdvisors(
             status: neededUpdate.err ?? '',
           });
         }
+        // TODO replace continue with better flow control
         continue;
       }
       // check if the advisor is still present
