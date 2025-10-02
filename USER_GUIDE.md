@@ -221,6 +221,12 @@ When you click submit (allowed if you have the required elements for the review)
 will attempt to write the content of the review to your Google Sheet. You will need to have write
 access to the sheet for this to work. This can also be a bit slow.
 
+Also note that you will have to give access to the WebApps which enable you to write to your sheet and to refresh it. Later
+this will be integrated into the user experience for the extension, but for now cut and paste the urls given in src/common/ServiceLinks.ts
+for WEB_APP_REFRESH_URL and WEB_APP_URL. This will start a standard Google Script experience to give access to these two - for 
+the moment - unverified WebApps. If you don't grant the permissions, you can still use other folks's sheets, but you won't be able
+to update or refresh your own.
+
 After writing the review, the extension will look to reload the incremental sheet update, but note that this may be mistimed and miss your update. If concerned, check the sheet. Being present there is
 the source of truth.
 
